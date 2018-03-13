@@ -31,6 +31,9 @@ Since the user should be able to change the orientation of the screen without al
 * **ExportPDFActivity**: Lets the user export and/or share all diary entries made within a specific period of time (marked by a start date and an end date). Exporting the diary entries requires the permission "WRITE_EXTERNAL_STORAGE" because the pdf file is written to the device's storage. The pdf document is created by the class **PdfCreator**. It first prints a header containing the user details (name, date of birth, gender) and then prints the diary entries.
 * **SettingsActivity**: Lets the user set preferences. Lets the user reset the app and decide whether he or she wants the medication last entered to automatically be added to new entries. The user can also enable daily reminders for a specific time or disable them. When daily reminders are enabled, the reminder notification is scheduled using the class **NotificationJobService**.
 
+### Notifications
+The daily reminder notifications have been implemented in a way that is not only compatible but optimized for Android Oreo. The class **NotificationHelper** configures the daily reminder notification and creates a notification channel in case of Android Oreo. The class **NotificationJobService** is responsible for scheduling and displaying snoozable daily reminder notifications at the reminder time set by the user. When a notification job is scheduled it is set to be persisted across device reboots. For this to work, the app requires the permission "RECEIVE_BOOT_COMPLETED".
+
 ### Dependencies
 * **Material Calendar View**: https://github.com/prolificinteractive/material-calendarview<br/>
 Calendar View in which specific days can be highlighted (see classes _.activities.MainActivity_ and _.helpers.EventDecorator_). Used for the calendar which is used as the main view of the app.
