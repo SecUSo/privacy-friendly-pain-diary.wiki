@@ -1,11 +1,5 @@
 On this page, you can find some background information about how this app is implemented.
 
-### Dependencies
-* **Material Calendar View**: https://github.com/prolificinteractive/material-calendarview<br/>
-Calendar View in which specific days can be highlighted (see classes _.activities.MainActivity_ and _.helpers.EventDecorator_). Used for the calendar which is used as the main view of the app.
-* **Glide**: https://github.com/bumptech/glide<br/>
-Image caching library. Used for loading a Bitmap image inside the class _.activities.DiaryEntryActivity_. (This is done to prevent a drawing cache error as a result of a too large size.)
-
 ### Database
 The app uses an SQLite database. The package _.database.entities.impl_ contains all entity classes whose objects can be persisted to the database. All of these classes inherit from the common superclass **AbstractPersistentObject**, which provides an object ID field. Every entity class has a corresponding database table. The create statement for that table can be found in the field _TABLE_CREATE_. The class **DBService** provides methods for storing, updating, retrieving and deleting objects of entity classes.<br/>
 The app has the following entity classes:
@@ -14,3 +8,15 @@ The app has the following entity classes:
 * **PainDescription**: Instances of this class encapsulate information about the pain a user is experiencing, i.e. the intensity, nature (qualities) and times of the pain, as well as the affected body regions. Since users are not required to enter any information, some of the fields might contain empty sets or be <code>null</code>.
 * **DrugIntake**:  Instances of this class store in which quantity a specific drug is taken in by the user at different times of day. Every drug intake is associated with a diary entry.
 * **Drug**: Instances of this class represent pharmaceutical drugs. A drug is characterized by its name and dose. There should only be one drug for each combination of name and dose in the database.
+
+### Activities
+Every activity is responsible for performing one logical task (or a group of logically related tasks), controlling one view. All activities that can be accessed from the navigation drawer inherit from the parent activity **BaseActivity**.
+The app has the following activities:
+* **TutorialActivity**: Responsible for displaying the tutorial. Ensures that the tutorial is only started at the app's first launch. At the end of the tutorial, the **UserDetailsActivity** is launched.
+* **UserDetailsActivity**: Lets the user enter user details (name, date of birth, gender). Stores and retrieves the user object from the database.
+
+### Dependencies
+* **Material Calendar View**: https://github.com/prolificinteractive/material-calendarview<br/>
+Calendar View in which specific days can be highlighted (see classes _.activities.MainActivity_ and _.helpers.EventDecorator_). Used for the calendar which is used as the main view of the app.
+* **Glide**: https://github.com/bumptech/glide<br/>
+Image caching library. Used for loading a Bitmap image inside the class _.activities.DiaryEntryActivity_. (This is done to prevent a drawing cache error as a result of a too large size.)
