@@ -11,9 +11,13 @@ The app has the following entity classes:
 
 ### Activities
 Every activity is responsible for performing one logical task (or a group of logically related tasks), controlling one view. All activities that can be accessed from the navigation drawer inherit from the parent activity **BaseActivity**.
-The app has the following activities:
+The following activities play an important role:
 * **TutorialActivity**: Responsible for displaying the tutorial. Ensures that the tutorial is only started at the app's first launch. At the end of the tutorial, the **UserDetailsActivity** is launched.
 * **UserDetailsActivity**: Lets the user enter user details (name, date of birth, gender). Stores and retrieves the user object from the database.
+* **MainActivity**
+* **DiaryEntryActivity**
+* **ExportPDFActivity**
+* **SettingsActivity**
 
 ### Dependencies
 * **Material Calendar View**: https://github.com/prolificinteractive/material-calendarview<br/>
