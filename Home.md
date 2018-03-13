@@ -1,4 +1,5 @@
 Welcome to the privacy-friendly-pain-diary wiki!
 
-Privacy Friendly Pain Diary is an app that allows users to make daily diary entries recording their condition and the intensity, location, nature and time of the pain they feel, as well as the medication they take and additional notes.
-Its code can be copied to new Privacy Friendly Apps if their code is licensed under the GPLv3.
+Privacy Friendly Pain Diary is an app that allows its users to make daily diary entries recording their condition and the intensity, location, nature and time of the pain they feel, as well as the medication they take and additional notes.
+
+This app belongs to the group of Privacy Friendly Apps developed at Technische Universität Darmstadt. Privacy Friendly Apps are group of Android applications which are optimized regarding privacy. Further information can be found <a href="https://secuso.org/pfa">here</a>.
