@@ -1,4 +1,4 @@
-Welcome to the privacy-friendly-pain-diary wiki!
+### Welcome to the privacy-friendly-pain-diary wiki!
 
 Privacy Friendly Pain Diary is an app that allows its users to make daily diary entries recording their condition and the intensity, location, nature and time of the pain they feel, as well as the medication they take and additional notes.
 
