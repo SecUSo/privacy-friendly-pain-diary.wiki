@@ -10,6 +10,13 @@ The enum sets _bodyRegions_, _painQualities_ and _timesOfPain_ are stored in the
 * **DrugIntake**: Instances of this class store in which quantity a specific drug is taken in by the user at different times of day. Every drug intake is associated with a diary entry.
 * **Drug**: Instances of this class represent pharmaceutical drugs. A drug is characterized by its name and dose. There should only be one drug for each combination of name and dose in the database.<br/>
 
+Multiple enum classes have been created for reasons of type safety. They are:
+* **Gender**: Represents a user's gender.
+* **Condition**: Represents a user's condition, i.e. how he feels at the time of making a diary entry. Every condition has a drawable (image) associated with it.
+* **BodyRegion**: Represents a region on a person's body. The values of this enum can be divided into two categories: body regions on the front of a person's body and body regions on the back of a person's body. Every body region has a drawable (image) associated with it.
+* **PainQuality**: Represents the quality of the pain experienced by a user, i.e. how he would characterize the nature of his pain. Every pain quality has a resource id (of the corresponding string resource) associated with it.
+* **Time**: Represents the time of the pain experienced by a user, i.e. when he feels pain. Every time has a resource id (of the corresponding string resource) associated with it.
+
 ### Activities
 Every activity is responsible for performing one logical task (or a group of logically related tasks), controlling one view. All activities that can be accessed from the navigation drawer inherit from the parent activity **BaseActivity**.
 The following activities play an important role:
@@ -17,8 +24,11 @@ The following activities play an important role:
 * **UserDetailsActivity**: Lets the user enter user details (name, date of birth, gender). Stores and retrieves the user object from the database.
 * **MainActivity**: Responsible for displaying the calendar on the app's main page. Days for which a diary entry exists are highlighted in that calendar. Launches the **DiaryEntryActivity** if the user wants to create a new diary entry. Also let the user view a diary entry by opening an AlertDialog.
 * **DiaryEntryActivity**: This is the most complex activity. It lets the user create a new diary entry in seven steps or edit existing diary entries. The field _edit_ indicates whether a new entry is being made or an existing one is being updated. Each of the seven steps has a separate view associated with it. The views are contained in a view pager. When the user selects a view, the data on this view (= slide) has to be set. View X is initialized by calling the method setDataOnSlideX().<br/>
+The main difficulty when creating a new diary entry was making the body regions clickable. This was achieved by following <a href="https://blahti.wordpress.com/2012/06/26/images-with-clickable-areas/">this tutorial</a>. Every body region was assigned a different colour:<br/>
+<img src="https://github.com/SecUSo/privacy-friendly-pain-diary/blob/master/app/src/main/res/drawable/paindiary_person_fullbody_coloured.png" width="300" height="300" /><br/>
+This image is displayed in an invisible ImageView in the background of the view. When the user selects a body region, the colour of the pixel of the touch event is compared against the colours of the body regions to determine the body region that was touched. The body regions that were selected are displayed in an ImageView in the foreground of the view. When multiple body regions are selected, a single image to display is computed by overlaying all the images of the selected body regions. The class **Helper** provides methods to overlay the images.<br/>
 Since the user should be able to change the orientation of the screen without all the data he previously entered being lost, an instance of the class **RetainedFragment** is created in the method onSaveInstanceState(...). It is retained across configuration changes (e.g. screen orientation changes) and contains a diary entry object encapsulating all the data that the user has already entered and which has not yet been stored to the database. The activity's fields are then re-populated with the data from the fragment in the onCreate(...) method.
-* **ExportPDFActivity**
+* **ExportPDFActivity**: Lets the user export and/or share all diary entries made within a specific period of time (marked by a start date and an end date). Exporting the diary entries requires the permission "WRITE_EXTERNAL_STORAGE" because the pdf file is written to the device's storage. The pdf document is created by the class **PdfCreator**. 
 * **SettingsActivity**
 
 ### Dependencies
