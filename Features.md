@@ -1,5 +1,3 @@
-## Features
-
 ### 1. Tutorial & User Details
 When the app is started for the first time, a tutorial is opened which explains the app's basic features. At the end of the tutorial, the user is asked to enter his or her user details (name, date of birth, gender). This step is optional and can be skipped. User details can also be entered or deleted at a later point.
 
